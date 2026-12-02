@@ -1,7 +1,7 @@
 # Maintainer: jcvega <jcvega0b1@gmail.com>
 pkgname=hypr-relay
 pkgver=0.4.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Lightweight daemon for Hyprland that bridges system events to desktop notifications"
 arch=('x86_64')
 url="https://github.com/Vega-0b1/hypr-relay"
@@ -18,6 +18,9 @@ prepare() {
 
 build() {
     cd "$pkgname-$pkgver"
+    # package() installs from target/release; pin it so a CARGO_TARGET_DIR
+    # set in the builder's environment cannot move the binary elsewhere.
+    export CARGO_TARGET_DIR=target
     cargo build --release --locked
 }
 
